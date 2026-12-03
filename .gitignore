@@ -1,0 +1,13 @@
+*.zip
+*.crx
+*.pem
+*.key
+*.pfx
+*.har
+*.mhtml
+*.mht
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

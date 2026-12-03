@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 system-ui, "Microsoft YaHei UI", sans-serif;
+  --page: #f4f6fa;
+  --card: #fff;
+  --text: #172033;
+  --muted: #5f6c80;
+  --line: #e4eaf3;
+  --track: #a3afc0;
+  --blue: #0963d5;
+  background: var(--page);
+  color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181b21;
+    --card: #212429;
+    --text: #edf0f5;
+    --muted: #aeb9ca;
+    --line: #343b47;
+    --track: #596575;
+    --blue: #387de2;
+  }
+}
+body { margin: 0; }
+main { box-sizing: border-box; width: 440px; max-width: 100%; margin: 0 auto; padding: 20px; }
+.settings-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; }
+.settings-head img { border-radius: 8px; }
+h1 { margin: 0; font-size: 17px; font-weight: 650; }
+.settings-list {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px; cursor: pointer; }
+.setting + .setting { border-top: 1px solid var(--line); }
+.setting:hover { background: color-mix(in srgb, var(--card) 95%, var(--blue)); }
+.setting strong, .setting small { display: block; }
+.setting strong { font-weight: 600; }
+.setting small { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.setting input {
+  appearance: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--track);
+  cursor: pointer;
+}
+.setting input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+.setting input:checked { background: var(--blue); }
+.setting input:checked::before { transform: translateX(16px); }
+.setting input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.setting input:disabled { opacity: .55; cursor: default; }
+@media (forced-colors: active) {
+  .setting input { forced-color-adjust: none; background: ButtonBorder; }
+  .setting input:checked { background: Highlight; }
+  .setting input::before { background: ButtonFace; }
+}
+#status { margin: 8px 2px 0; color: var(--muted); font-size: 12px; }
+#status:empty { display: none; }
