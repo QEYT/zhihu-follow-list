@@ -6,6 +6,8 @@
 1. 替换看图功能，可缩放。
 2. 替换收藏功能，点击收藏时直接弹出插件自带的收藏卡片。
 
+![关注页效果](docs/images/关注页效果.png)
+
 ## 安装
 
 1. 在 Edge 打开 `edge://extensions`，或在 Chrome 打开 `chrome://extensions`。
