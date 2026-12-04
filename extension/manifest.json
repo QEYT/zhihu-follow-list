@@ -1,14 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "知乎关注列表",
-  "version": "3.3.9",
-  "description": "在知乎关注页切换原生动态和单账号主页动态。",
+  "name": "__MSG_extensionName__",
+  "version": "3.3.10",
+  "description": "__MSG_extensionDescription__",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "action": {
     "default_title": "知乎关注列表设置",
     "default_popup": "settings/settings.html"
@@ -83,5 +85,6 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "default_locale": "zh_CN"
 }
