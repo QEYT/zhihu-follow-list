@@ -1,0 +1,122 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "version": "1.0.0",
+  "description": "__MSG_extensionDescription__",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "src/follow-worker.js"
+  },
+  "action": {
+    "default_title": "知乎关注列表设置",
+    "default_popup": "settings/settings.html"
+  },
+  "options_ui": {
+    "page": "settings/settings.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zhihu.com/",
+        "https://www.zhihu.com/?*",
+        "https://www.zhihu.com/follow*",
+        "https://www.zhihu.com/hot*",
+        "https://www.zhihu.com/explore*",
+        "https://www.zhihu.com/settings*",
+        "https://www.zhihu.com/people/*",
+        "https://www.zhihu.com/question/*",
+        "https://www.zhihu.com/answer/*",
+        "https://www.zhihu.com/pin/*",
+        "https://www.zhihu.com/zvideo/*"
+      ],
+      "js": [
+        "src/rich-content.js",
+        "src/follow-storage.js",
+        "src/activity-scope.js",
+        "src/data.js",
+        "src/group-manager.js",
+        "src/profile-groups.js"
+      ],
+      "css": [
+        "src/group-manager.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.zhihu.com/",
+        "https://www.zhihu.com/?*",
+        "https://www.zhihu.com/follow*",
+        "https://www.zhihu.com/hot*",
+        "https://www.zhihu.com/explore*",
+        "https://www.zhihu.com/settings*",
+        "https://www.zhihu.com/people/*",
+        "https://www.zhihu.com/question/*",
+        "https://www.zhihu.com/answer/*",
+        "https://www.zhihu.com/pin/*",
+        "https://www.zhihu.com/zvideo/*"
+      ],
+      "js": [
+        "src/activity-scope.js",
+        "src/vendor/qrcode.js",
+        "src/light-api.js",
+        "src/light-actions.js",
+        "src/group-feed.js",
+        "src/follow.js",
+        "src/native-replacements.js"
+      ],
+      "css": [
+        "src/follow.css",
+        "src/light-actions.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.zhihu.com/",
+        "https://www.zhihu.com/?*",
+        "https://www.zhihu.com/follow*",
+        "https://www.zhihu.com/hot*",
+        "https://www.zhihu.com/explore*",
+        "https://www.zhihu.com/settings*",
+        "https://www.zhihu.com/people/*",
+        "https://www.zhihu.com/question/*",
+        "https://www.zhihu.com/answer/*",
+        "https://www.zhihu.com/pin/*",
+        "https://www.zhihu.com/zvideo/*",
+        "https://zhuanlan.zhihu.com/p/*"
+      ],
+      "js": [
+        "src/light-transport.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://zhuanlan.zhihu.com/p/*"
+      ],
+      "js": [
+        "src/rich-content.js",
+        "src/light-api.js",
+        "src/light-actions.js",
+        "src/native-replacements.js"
+      ],
+      "css": [
+        "src/light-actions.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "default_locale": "zh_CN"
+}
+
+
